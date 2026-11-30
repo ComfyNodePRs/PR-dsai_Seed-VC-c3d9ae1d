@@ -1,0 +1,48 @@
+dsai_Seed-VC
+============
+
+This distribution is a modified fork of ComfyUI_Seed-VC
+(https://github.com/billwuhao/ComfyUI_Seed-VC, Apache-2.0).
+Modified by dsAI-Q (https://github.com/dsAI-Q) in 2026.
+
+Modified files
+--------------
+
+seedvcnode.py
+    * Replaced the hardcoded checkpoint directory (models/TTS/Seed-VC) with
+      _find_seedvc_model_dir(), which probes models/Seed-VC,
+      models/TTS/Seed-VC, models/seed-vc and models/TTS/seed-vc and uses the
+      first directory that contains all four required weight files.
+    * Node category changed from "🎤MW/MW-Seed-VC" to "dsai/Seed-VC".
+      Node class names, inputs and outputs are unchanged.
+
+seed_vc/modules/bigvgan/bigvgan.py
+    * BigVGAN._from_pretrained(): 'proxies' and 'resume_download' are now
+      optional keyword arguments. huggingface_hub >= 1.33 no longer passes
+      them, which raised TypeError with the original required-argument
+      signature.
+    * Removed the deprecated 'proxies' / 'resume_download' arguments from the
+      hf_hub_download() calls, which huggingface_hub 1.x no longer accepts.
+
+seed_vc/modules/bigvgan/utils.py
+    * matplotlib is imported lazily inside plot_spectrogram() and
+      plot_spectrogram_clipped() instead of at module level. Building the
+      matplotlib font cache on import can stall for minutes when the cache
+      directory is not writable; inference never uses these functions.
+
+Files added
+-----------
+
+NOTICE          (this file)
+README.md / README-CN.md  (rewritten for this fork)
+
+Unmodified upstream components are retained under their original licenses:
+
+    seed_vc/                  Apache-2.0 (Plachtaa/seed-vc), incl. vendored
+                              BigVGAN (MIT), hifi-gan (MIT), DAC, CAMPPlus,
+                              RMVPE, Whisper feature extractor
+    configs/                  from Plachtaa/seed-vc
+    workflow-examples/        from billwuhao/ComfyUI_Seed-VC
+    images/                   from billwuhao/ComfyUI_Seed-VC
+
+This fork is not affiliated with or endorsed by the upstream authors.

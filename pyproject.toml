@@ -1,0 +1,19 @@
+[project]
+name = "dsai-seed-vc"
+description = "Seed-VC voice conversion for ComfyUI (dsai fork: dual checkpoint path, huggingface_hub 1.x fix, lazy matplotlib)"
+version = "1.1.0"
+license = {file = "LICENSE"}
+readme = "README.md"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/dsAI-Q/dsai_Seed-VC"
+Homepage = "https://github.com/dsAI-Q/dsai_Seed-VC"
+Upstream = "https://github.com/billwuhao/ComfyUI_Seed-VC"
+
+# Used by Comfy Registry (https://comfyregistry.org).
+# Replace PublisherId with the id you register there before publishing.
+[tool.comfy]
+PublisherId = ""
+DisplayName = "dsai Seed-VC"
+Icon = ""
